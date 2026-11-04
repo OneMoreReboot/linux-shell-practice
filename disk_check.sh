@@ -7,3 +7,5 @@ else
 echo "normal:$device usage rate reaches:${usage}%"
 fi
 done
+# GitHub同步测试
+#vscode通过git同步测试

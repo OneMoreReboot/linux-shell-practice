@@ -1,21 +1,21 @@
 
-#编写脚本完成以下功能：
-#1检查系统磁盘使用情况
-#2找出磁盘使用率超过80%的分区
-#3如果发现这样的分区，输出警告
-#4如果没有，输出磁盘空间正常
+Write a script to accomplish the following tasks:
+#1 Check system disk usage
+#2 Find partitions where disk usage exceeds 80%
+#3 If such partitions are found, output a warning
+#4 If not, output that disk space is normal
 
-#首先提取变量
+# First, extract variables
 #result=$(df -h)
-#但是有一个点，“df -h”这个命令会输出很多不必要的信息，我们只需要磁盘的详细信息即可
-#例如：只需要“ /dev/nvme0n1p2 ......“
-#以我自己电脑输出的结果为例
+# But there's a point: the "df -h" command outputs a lot of unnecessary information; we only need the detailed disk info
+# For example: only need something like "/dev/nvme0n1p2 ......"
+# Using my own computer's output as an example
 #linux>df -h
 #linux>......
-#/dev/nvme0n1p2  468G  22G  422G   5%  /  (我们要的就是这条信息）但是可以更精确一点只要第一列“/dev/nvme0n1p2/”和第五列“5%"
-#接着在对输出的结果进行判断
-#用for/while循环来判断分区
-#接着再推进把磁盘使用率提取成纯数字并用变量来存取usage，用device来存取设备名
-#怎么把使用率中的%去掉以及怎么同时提取设备名和使用率
-#这就要用到while read读取数据并把每一行拆分两个变量  usage=${usage%\%}
-#后面就是用if进行判断了
+#/dev/nvme0n1p2  468G  22G  422G   5%  /  (this is what we need) but to be more precise, just the first column "/dev/nvme0n1p2" and the fifth column "5%"
+# Next, judge the output results
+# Use a for/while loop to check partitions
+# Then extract the disk usage as a pure number and store it in a variable called usage, and the device name in a variable called device
+# How to remove the % from the usage and extract the device name and usage at the same time?
+# This is where you use while read to read data and split each line into two variables  usage=${usage%%}
+# After that, just use if to make the judgment
